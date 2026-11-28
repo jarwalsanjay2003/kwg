@@ -97,6 +97,7 @@
   --gold-deep: oklch(0.79 0.15 80);
   --purple-halo: oklch(0.28 0.13 304);
   --online: oklch(0.74 0.2 143);
+  --attention: oklch(0.65 0.24 27);
   --gold-glow: oklch(0.79 0.15 80 / 30%);
   --font-channel: Arial, Helvetica, sans-serif;
   --font-emblem: Georgia, 'Times New Roman', serif;
@@ -190,6 +191,10 @@
 .channel-button:hover { filter: brightness(1.06); }
 .join-caption { margin: 13px 0 0; color: var(--muted-foreground); font-size: 12px; }
 .join-caption span { color: var(--primary); font-weight: 600; }
+.join-arrow { display: flex; align-items: center; justify-content: center; height: 32px; margin-top: 12px; color: var(--attention); }
+.join-arrow svg { width: 30px; height: 30px; stroke-width: 3; animation: join-arrow-blink 1.8s ease-in-out infinite; }
+@keyframes join-arrow-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .join-arrow svg { animation: none; } }
 .channel-help { position: relative; margin-top: 34px; padding: 23px 20px 10px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
 .channel-help h2 { margin: 0; font-family: var(--font-emblem); font-size: 21px; font-weight: 700; line-height: 28px; }
 .help-subtitle { margin: 5px 0 18px; font-size: 12px; color: var(--muted-foreground); }

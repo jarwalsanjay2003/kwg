@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check, Copy, Globe, Send, Star } from "lucide-react";
+import { ArrowDown, Check, Copy, Globe, Send, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CHANNEL_URL, CHANNEL_APP_URL } from "@/lib/channel";
 
@@ -57,6 +57,7 @@ function Index() {
         <section className="join-section" aria-label="Join VIPP">
           <Button variant="channel" onClick={() => openChannel(false)}><Send aria-hidden="true" />JOIN CHANNEL</Button>
           <p className="join-caption">Join us on <span>Telegram</span></p>
+          <div className="join-arrow" aria-hidden="true"><ArrowDown /></div>
         </section>
 
         <section className="channel-help" aria-labelledby="help-title">
