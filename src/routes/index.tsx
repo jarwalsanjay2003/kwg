@@ -64,7 +64,7 @@ function Index() {
         <section className="channel-help" aria-labelledby="help-title">
           <span className="coin coin-help" aria-hidden="true">₹</span>
           <h2 id="help-title">Telegram nahi khula?</h2>
-          <p className="help-subtitle">Neeche se koi ek option try karo</p>
+          <p className="help-subtitle">👇 YHA SE JOIN KRO 👇</p>
           <div className="channel-options">
             <Button variant="channelOption" onClick={() => openChannel(true)}><TelegramLogo className="telegram-logo" />Telegram app me kholo</Button>
             <Button variant="channelOption" onClick={() => openChannel(false)}><Globe aria-hidden="true" />Chrome browser me kholo</Button>
