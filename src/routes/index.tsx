@@ -52,7 +52,7 @@ function Index() {
         <header className="channel-header">
           <h1>VIPP</h1>
           <span className="coin coin-title" aria-hidden="true">₹</span>
-          <p className="subscriber-count"><span className="online-dot" />3,025 subscribers</p>
+          <p className="subscriber-count"><span className="online-dot" />CHANNEL MEMBER 12.5K</p>
         </header>
 
         <section className="join-section" aria-label="Join VIPP">
