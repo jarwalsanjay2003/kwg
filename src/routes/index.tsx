@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowDown, Check, Copy, Globe, Send, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CHANNEL_URL, CHANNEL_APP_URL } from "@/lib/channel";
+import { TelegramLogo } from "@/components/telegram-logo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,7 +66,7 @@ function Index() {
           <h2 id="help-title">Telegram nahi khula?</h2>
           <p className="help-subtitle">Neeche se koi ek option try karo</p>
           <div className="channel-options">
-            <Button variant="channelOption" onClick={() => openChannel(true)}><Send className="filled-send" aria-hidden="true" />Telegram app me kholo</Button>
+            <Button variant="channelOption" onClick={() => openChannel(true)}><TelegramLogo className="telegram-logo" />Telegram app me kholo</Button>
             <Button variant="channelOption" onClick={() => openChannel(false)}><Globe aria-hidden="true" />Chrome browser me kholo</Button>
             <Button variant="channelOption" onClick={copyLink}>{copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? "Link copy ho gaya" : "Link copy karo"}</Button>
           </div>

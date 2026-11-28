@@ -97,6 +97,7 @@
   --gold-deep: oklch(0.79 0.15 80);
   --purple-halo: oklch(0.28 0.13 304);
   --online: oklch(0.74 0.2 143);
+  --telegram-blue: oklch(0.63 0.13 240);
   --attention: oklch(0.65 0.24 27);
   --help-heading: oklch(0.8 0.19 350);
   --help-heading-halo: oklch(0.72 0.23 350 / 55%);
@@ -202,8 +203,9 @@
 .channel-help h2 { margin: 0; font-family: var(--font-emblem); font-size: 21px; font-weight: 700; line-height: 28px; color: var(--help-heading); text-shadow: var(--help-heading-glow); }
 .help-subtitle { margin: 5px 0 18px; font-size: 12px; color: var(--muted-foreground); }
 .channel-options { display: grid; gap: 12px; position: relative; }
-.channel-option { width: 100%; height: 49px; border: 1px solid var(--border); border-radius: 14px; background: var(--background); color: var(--foreground); font-size: 14px; font-weight: 400; gap: 13px; white-space: normal; }
+.channel-option { width: 100%; height: 49px; border: 2px solid var(--primary); border-radius: 14px; background: var(--background); color: var(--foreground); font-size: 14px; font-weight: 400; gap: 13px; white-space: normal; box-shadow: 0 0 12px var(--gold-glow); }
 .channel-option svg { color: var(--primary); width: 15px; height: 15px; }
+.channel-option .telegram-logo { width: 20px; height: 20px; color: var(--telegram-blue); }
 .channel-option .filled-send { fill: var(--primary); stroke-width: 0; }
 .channel-option:hover { border-color: var(--primary); background: var(--card); }
 .coin-help { right: -8px; top: 80px; width: 28px; height: 28px; z-index: 0; }
