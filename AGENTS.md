@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep the channel page at the index route and its visual variants in the global design system so the reference design stays consistent across screen sizes.
+- Leave external channel destinations unset until the owner supplies a real URL; never substitute an unrelated Telegram channel.

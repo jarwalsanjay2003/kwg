@@ -1,23 +1,76 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Check, Copy, Globe, Send, Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CHANNEL_URL, CHANNEL_APP_URL } from "@/lib/channel";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "VIPP | VIP Telegram Channel" },
+      { name: "description", content: "Join the VIPP community on Telegram." },
+      { property: "og:title", content: "VIPP | VIP Telegram Channel" },
+      { property: "og:description", content: "Join the VIPP community on Telegram." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [notice, setNotice] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  function openChannel(inApp: boolean) {
+    window.location.assign(inApp ? CHANNEL_APP_URL : CHANNEL_URL);
+  }
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(CHANNEL_URL);
+      setCopied(true);
+      setNotice("Link copy ho gaya!");
+    } catch {
+      setNotice(CHANNEL_URL);
+    }
+  }
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="channel-page">
+      <div className="channel-content">
+        <span className="coin coin-top" aria-hidden="true">₹</span>
+        <span className="coin coin-corner" aria-hidden="true">₹</span>
+        <div className="vip-label"><Star aria-hidden="true" /><span>VIP CHANNEL</span><Star aria-hidden="true" /></div>
+
+        <div className="brand-scene" role="img" aria-label="VIPP gold channel emblem">
+          <div className="brand-emblem">VIPP</div>
+          <span className="coin coin-emblem" aria-hidden="true">₹</span>
+        </div>
+
+        <header className="channel-header">
+          <h1>VIPP</h1>
+          <span className="coin coin-title" aria-hidden="true">₹</span>
+          <p className="subscriber-count"><span className="online-dot" />3,025 subscribers</p>
+        </header>
+
+        <section className="join-section" aria-label="Join VIPP">
+          <Button variant="channel" onClick={() => openChannel(false)}><Send aria-hidden="true" />JOIN CHANNEL</Button>
+          <p className="join-caption">Join us on <span>Telegram</span></p>
+        </section>
+
+        <section className="channel-help" aria-labelledby="help-title">
+          <span className="coin coin-help" aria-hidden="true">₹</span>
+          <h2 id="help-title">Telegram nahi khula?</h2>
+          <p className="help-subtitle">Neeche se koi ek option try karo</p>
+          <div className="channel-options">
+            <Button variant="channelOption" onClick={() => openChannel(true)}><Send className="filled-send" aria-hidden="true" />Telegram app me kholo</Button>
+            <Button variant="channelOption" onClick={() => openChannel(false)}><Globe aria-hidden="true" />Chrome browser me kholo</Button>
+            <Button variant="channelOption" onClick={copyLink}>{copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? "Link copy ho gaya" : "Link copy karo"}</Button>
+          </div>
+          <p className="channel-notice" role="status" aria-live="polite">{notice}</p>
+        </section>
+      </div>
+    </main>
   );
 }
