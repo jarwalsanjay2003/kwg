@@ -57,7 +57,7 @@ function Index() {
         <section className="join-section" aria-label="Join VIPP">
           <Button variant="channel" onClick={() => openChannel(false)}><Send aria-hidden="true" />JOIN CHANNEL</Button>
           <p className="join-caption">Join us on <span>Telegram</span></p>
-          <div className="join-arrow" aria-hidden="true"><ArrowDown /></div>
+          <div className="join-arrow" aria-hidden="true"><ArrowDown /><ArrowDown /><ArrowDown /></div>
         </section>
 
         <section className="channel-help" aria-labelledby="help-title">
