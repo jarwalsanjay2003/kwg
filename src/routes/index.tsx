@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, Check, Copy, Globe, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CHANNEL_URL, CHANNEL_APP_URL } from "@/lib/channel";
 import { TelegramLogo } from "@/components/telegram-logo";
 import emblemAsset from "@/assets/kwg-emblem.jpg.asset.json";
+import { initializeMetaPixel } from "@/lib/meta-pixel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,6 +24,9 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [notice, setNotice] = useState("");
   const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    initializeMetaPixel();
+  }, []);
 
   function openChannel(inApp: boolean) {
     window.location.assign(inApp ? CHANNEL_APP_URL : CHANNEL_URL);
