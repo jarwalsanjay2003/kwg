@@ -183,14 +183,14 @@
 .vip-label { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 30px; padding: 0 16px; border: 1px solid var(--border); border-radius: 30px; background: oklch(0.83 0.14 85 / 8%); color: var(--primary); font-size: 11px; letter-spacing: 3px; }
 .vip-label svg { width: 10px; height: 10px; fill: currentColor; }
 .brand-scene { width: 156px; height: 156px; position: relative; margin: 24px auto 26px; }
-.brand-emblem { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border: 6px solid var(--primary); border-radius: 50%; box-shadow: var(--emblem-shadow); color: var(--gold-light); font-family: var(--font-emblem); font-size: 49px; font-weight: 700; }
+.brand-photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: var(--emblem-shadow); background: var(--background); }
 .coin { position: absolute; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; background: var(--gold-gradient); color: var(--primary-foreground); font-weight: 700; font-size: 18px; border-radius: 50%; box-shadow: inset 0 1px 2px var(--gold-light); pointer-events: none; }
 .coin-top { left: 14%; top: -20px; transform: rotate(32deg); }
 .coin-corner { width: 24px; height: 24px; right: -18px; top: -40px; font-size: 16px; }
 .coin-emblem { width: 38px; height: 38px; right: -38px; top: 50px; transform: rotate(-70deg); }
 .channel-header { position: relative; }
-.channel-header h1 { margin: 0; color: var(--gold-light); font-family: var(--font-emblem); font-size: 38px; font-weight: 700; line-height: 1.2; }
-.coin-title { width: 26px; height: 26px; font-size: 15px; left: calc(50% - 39px); top: 23px; transform: rotate(-25deg); }
+.channel-header h1 { margin: 0; color: var(--gold-light); font-family: var(--font-emblem); font-size: 27px; font-weight: 700; line-height: 1.25; }
+.coin-title { position: relative; display: inline-flex; width: 26px; height: 26px; font-size: 15px; margin-left: 9px; vertical-align: -2px; transform: rotate(-25deg); }
 .subscriber-count { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0 0; color: var(--muted-foreground); font-size: 14px; line-height: 22px; }
 .online-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--online); }
 .join-section { margin-top: 32px; }
@@ -226,7 +226,7 @@
   .vip-label { height: 36px; font-size: 12px; }
   .brand-scene { width: 190px; height: 190px; margin-top: 30px; margin-bottom: 30px; }
   .brand-emblem { font-size: 60px; }
-  .channel-header h1 { font-size: 44px; }
+  .channel-header h1 { font-size: 34px; }
   .subscriber-count { font-size: 16px; }
   .channel-button { height: 64px; font-size: 19px; }
   .channel-help { margin-top: 14px; padding: 26px 26px 12px; }

@@ -4,14 +4,15 @@ import { ArrowDown, Check, Copy, Globe, Send, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CHANNEL_URL, CHANNEL_APP_URL } from "@/lib/channel";
 import { TelegramLogo } from "@/components/telegram-logo";
+import emblemAsset from "@/assets/kwg-emblem.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VIPP | VIP Telegram Channel" },
-      { name: "description", content: "Join the VIPP community on Telegram." },
-      { property: "og:title", content: "VIPP | VIP Telegram Channel" },
-      { property: "og:description", content: "Join the VIPP community on Telegram." },
+      { title: "KWG WITH SANJAY | Telegram Channel" },
+      { name: "description", content: "Join the KWG WITH SANJAY community on Telegram." },
+      { property: "og:title", content: "KWG WITH SANJAY | Telegram Channel" },
+      { property: "og:description", content: "Join the KWG WITH SANJAY community on Telegram." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -44,18 +45,17 @@ function Index() {
         <span className="coin coin-corner" aria-hidden="true">₹</span>
         <div className="vip-label"><Star aria-hidden="true" /><span>VIP CHANNEL</span><Star aria-hidden="true" /></div>
 
-        <div className="brand-scene" role="img" aria-label="VIPP gold channel emblem">
-          <div className="brand-emblem">VIPP</div>
+        <div className="brand-scene">
+          <img className="brand-photo" src={emblemAsset.url} alt="KWG with Sanjay Bhai channel emblem" />
           <span className="coin coin-emblem" aria-hidden="true">₹</span>
         </div>
 
         <header className="channel-header">
-          <h1>VIPP</h1>
-          <span className="coin coin-title" aria-hidden="true">₹</span>
+          <h1>KWG WITH SANJAY<span className="coin coin-title" aria-hidden="true">₹</span></h1>
           <p className="subscriber-count"><span className="online-dot" />CHANNEL MEMBER 12.5K</p>
         </header>
 
-        <section className="join-section" aria-label="Join VIPP">
+        <section className="join-section" aria-label="Join KWG WITH SANJAY">
           <Button variant="channel" onClick={() => openChannel(true)}><Send aria-hidden="true" />JOIN CHANNEL</Button>
           <p className="join-caption">Join us on <span>Telegram</span></p>
           <div className="join-arrow" aria-hidden="true"><ArrowDown /><ArrowDown /><ArrowDown /></div>
