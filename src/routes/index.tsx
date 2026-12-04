@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowDown, Check, Copy, Globe, Send, Star } from "lucide-react";
+import { ArrowDown, Check, Copy, Globe, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CHANNEL_URL, CHANNEL_APP_URL } from "@/lib/channel";
 import { TelegramLogo } from "@/components/telegram-logo";
@@ -43,7 +43,6 @@ function Index() {
       <div className="channel-content">
         <span className="coin coin-top" aria-hidden="true">₹</span>
         <span className="coin coin-corner" aria-hidden="true">₹</span>
-        <div className="vip-label"><Star aria-hidden="true" /><span>VIP CHANNEL</span><Star aria-hidden="true" /></div>
 
         <div className="brand-scene">
           <img className="brand-photo" src={emblemAsset.url} alt="KWG with Sanjay Bhai channel emblem" />
