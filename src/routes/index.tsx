@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CHANNEL_URL, CHANNEL_APP_URL } from "@/lib/channel";
 import { TelegramLogo } from "@/components/telegram-logo";
 import emblemAsset from "@/assets/kwg-emblem.jpg.asset.json";
-import { initializeMetaPixel } from "@/lib/meta-pixel";
+import { watchMetaPixelConsent } from "@/lib/meta-pixel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,7 +25,7 @@ function Index() {
   const [notice, setNotice] = useState("");
   const [copied, setCopied] = useState(false);
   useEffect(() => {
-    initializeMetaPixel();
+    return watchMetaPixelConsent();
   }, []);
 
   function openChannel(inApp: boolean) {

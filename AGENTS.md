@@ -33,3 +33,4 @@ use the editor.
 - Keep the channel page at the index route and its visual variants in the global design system so the reference design stays consistent across screen sizes.
 - Leave external channel destinations unset until the owner supplies a real URL; never substitute an unrelated Telegram channel.
 - Keep browser advertising tracking in a client-initialized module; outbound Telegram clicks must never count as verified subscriptions because the browser cannot observe channel membership.
+- Gate Meta initialization and sends through the shared consent module, and keep regional advertising choices separate from analytics; refusal and Global Privacy Control must stop further sending.

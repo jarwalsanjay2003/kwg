@@ -1,3 +1,5 @@
+import { canTrack, onConsentChange, readChoice } from "@/lib/consent";
+
 export const META_PIXEL_ID = "1139789688763061";
 
 type PixelFunction = {
@@ -19,13 +21,21 @@ declare global {
 
 // Browser page visits are not evidence that a visitor joined Telegram.
 // Subscribe must not fire here or from an outbound channel button.
-export function initializeMetaPixel() {
-  if (typeof window === "undefined" || window.kwgPixelInitialized) return;
+export async function initializeMetaPixel() {
+  if (typeof window === "undefined") return;
+  if (!(await canTrack("advertising"))) {
+    window.fbq?.("consent", "revoke");
+    return;
+  }
+  if (window.kwgPixelInitialized) {
+    window.fbq?.("consent", "grant");
+    return;
+  }
 
   if (!window.fbq) {
     const pixel: PixelFunction = Object.assign(
       (...args: unknown[]) => {
-        if (pixel.callMethod) pixel.callMethod(...args);
+        if (pixel.callMethod) pixel.callMethod.apply(pixel, args);
         else pixel.queue.push(args);
       },
       { queue: [] as unknown[][], loaded: true, version: "2.0" },
@@ -40,7 +50,19 @@ export function initializeMetaPixel() {
     document.head.appendChild(script);
   }
 
-  window.fbq("init", META_PIXEL_ID);
+  window.fbq("consent", "grant");
+  // Manual-only mode prevents Meta's remote button rules from reporting
+  // a channel-link click as a subscription, and disables automatic matching.
+  window.fbq("set", "autoConfig", false, META_PIXEL_ID);
+  window.fbq("init", META_PIXEL_ID, {}, { agent: "lovable" });
   window.fbq("trackSingle", META_PIXEL_ID, "PageView");
   window.kwgPixelInitialized = true;
+}
+
+export function watchMetaPixelConsent() {
+  void initializeMetaPixel();
+  return onConsentChange(() => {
+    if (readChoice("advertising") === "denied") window.fbq?.("consent", "revoke");
+    void initializeMetaPixel();
+  });
 }
