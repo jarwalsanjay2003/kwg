@@ -34,3 +34,4 @@ use the editor.
 - Leave external channel destinations unset until the owner supplies a real URL; never substitute an unrelated Telegram channel.
 - Keep browser advertising tracking in a client-initialized module; outbound Telegram clicks must never count as verified subscriptions because the browser cannot observe channel membership.
 - Gate Meta initialization and sends through the shared consent module, and keep regional advertising choices separate from analytics; refusal and Global Privacy Control must stop further sending.
+- Dispatch manual TelegramLinkClick events from the shared Telegram-opening handler, not initialization or copying, so measurement reflects outbound actions without implying membership.

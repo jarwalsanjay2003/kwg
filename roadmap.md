@@ -5,7 +5,8 @@
 - [x] Verify the page on mobile and desktop.
 - [x] Remove the VIP CHANNEL pill and raise the emblem photo.
 - [x] Increase all font sizes and verify nothing wraps or overflows.
-- [x] Add the owner's Meta Pixel and verify permitted PageView transmission; Meta receipt for this installation and live publication remain unverified.
+- [x] Replace the old Meta Pixel with 4584758758453595 and remove Meta PageView events.
+- [x] Verify click-only TelegramLinkClick events on all Telegram-opening buttons, consent blocking, and no copy or visit events. New pixel receipt is unverified because the connected Meta account cannot read it; live publication is pending.
 - [ ] Configure Subscribe for actual Telegram joins only; blocked on channel identification and verified bot admin permissions. Meta connection and the supplied Pixel access are verified; server event eligibility and delivery remain to be checked.
 - [x] Keep joining visible without popups; block advertising tracking in consent/unknown regions unless the visitor explicitly permits it through inline Cookie settings.
 - [ ] Move @Pragati_help_bot from its existing service to this app; owner explicitly approved stopping the previous service. Wait for the intended channel ID and a secured verified-join endpoint before replacing its webhook.

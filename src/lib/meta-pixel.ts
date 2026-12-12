@@ -1,6 +1,6 @@
 import { canTrack, onConsentChange, readChoice } from "@/lib/consent";
 
-export const META_PIXEL_ID = "1139789688763061";
+export const META_PIXEL_ID = "4584758758453595";
 
 type PixelFunction = {
   (...args: unknown[]): void;
@@ -55,8 +55,17 @@ export async function initializeMetaPixel() {
   // a channel-link click as a subscription, and disables automatic matching.
   window.fbq("set", "autoConfig", false, META_PIXEL_ID);
   window.fbq("init", META_PIXEL_ID, {}, { agent: "lovable" });
-  window.fbq("trackSingle", META_PIXEL_ID, "PageView");
   window.kwgPixelInitialized = true;
+}
+
+/** Measures an outbound click only, never Telegram membership. */
+export async function trackTelegramLinkClick(): Promise<boolean> {
+  if (typeof window === "undefined" || !(await canTrack("advertising"))) return false;
+  await initializeMetaPixel();
+  // Recheck after asynchronous initialization so withdrawal cannot send a click.
+  if (!(await canTrack("advertising")) || !window.fbq) return false;
+  window.fbq("trackSingleCustom", META_PIXEL_ID, "TelegramLinkClick", {}, { eventID: crypto.randomUUID() });
+  return true;
 }
 
 export function watchMetaPixelConsent() {

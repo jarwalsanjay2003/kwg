@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CHANNEL_URL, CHANNEL_APP_URL } from "@/lib/channel";
 import { TelegramLogo } from "@/components/telegram-logo";
 import emblemAsset from "@/assets/kwg-emblem.jpg.asset.json";
-import { watchMetaPixelConsent } from "@/lib/meta-pixel";
+import { trackTelegramLinkClick, watchMetaPixelConsent } from "@/lib/meta-pixel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,8 +28,15 @@ function Index() {
     return watchMetaPixelConsent();
   }, []);
 
-  function openChannel(inApp: boolean) {
-    window.location.assign(inApp ? CHANNEL_APP_URL : CHANNEL_URL);
+  async function openChannel(inApp: boolean) {
+    try {
+      if (await trackTelegramLinkClick()) {
+        // Give the browser a brief opportunity to dispatch before leaving.
+        await new Promise((resolve) => window.setTimeout(resolve, 150));
+      }
+    } finally {
+      window.location.assign(inApp ? CHANNEL_APP_URL : CHANNEL_URL);
+    }
   }
 
   async function copyLink() {
