@@ -16,11 +16,11 @@ afterEach(() => {
 describe("Meta Pixel", () => {
   it("initializes only the replacement pixel without counting a landing page view", async () => {
     await initializeMetaPixel();
-    expect(META_PIXEL_ID).toBe("4584758758453595");
+    expect(META_PIXEL_ID).toBe("1186989797218694");
     expect(window.fbq?.queue).toEqual([
       ["consent", "grant"],
-      ["set", "autoConfig", false, "4584758758453595"],
-      ["init", "4584758758453595", {}, { agent: "lovable" }],
+      ["set", "autoConfig", false, "1186989797218694"],
+      ["init", "1186989797218694", {}, { agent: "lovable" }],
     ]);
   });
 
@@ -49,7 +49,7 @@ describe("Meta Pixel", () => {
   it("sends one click to the new pixel without a PageView or Subscribe", async () => {
     expect(await trackTelegramLinkClick()).toBe(true);
     expect(window.fbq?.queue?.filter((entry) => String(entry[0]).startsWith("track"))).toEqual([
-      ["trackSingleCustom", "4584758758453595", "TelegramLinkClick", {}, { eventID: expect.any(String) }],
+      ["trackSingleCustom", "1186989797218694", "TelegramLinkClick", {}, { eventID: expect.any(String) }],
     ]);
   });
 

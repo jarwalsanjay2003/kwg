@@ -1,6 +1,6 @@
 import { canTrack, onConsentChange, readChoice } from "@/lib/consent";
 
-export const META_PIXEL_ID = "4584758758453595";
+export const META_PIXEL_ID = "1186989797218694";
 
 type PixelFunction = {
   (...args: unknown[]): void;
