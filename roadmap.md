@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Prepare GitHub Pages static output and deployment workflow; browser verified repository-subpath navigation, privacy refresh, artwork, copy and click-only tracking. GitHub Actions execution remains unverified until connected.
-- [ ] Activate live hosting: GitHub connection and workflow verified for jarwalsanjay2003/kwg. Creating Pages returned HTTP 422 because the current GitHub plan does not support this private repository; waits for owner approval to expose code publicly or publish on Lovable instead.
+- [ ] Verify live GitHub Pages hosting at https://jarwalsanjay2003.github.io/kwg/: owner approved public code, repository made public, Pages enabled, workflow dispatched. Initial deploy missed an uploaded artifact; artifact verified present and failed job restarted. Waiting for GitHub deployment result and live browser verification.
 
 - [x] Recreate the uploaded VIPP page.
 - [x] Connect the supplied Telegram invite for joining, app opening, and copying.
