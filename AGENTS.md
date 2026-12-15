@@ -37,3 +37,4 @@ use the editor.
 - Dispatch manual TelegramLinkClick events from the shared Telegram-opening handler, not initialization or copying, so measurement reflects outbound actions without implying membership.
 - Keep GitHub Pages generation opt-in via GITHUB_PAGES, prerender only the public channel and privacy routes, and deploy only client output; GitHub Pages cannot run server handlers.
 - Use the build base URL for router navigation and public asset links so repository subpaths work without changing Lovable hosting.
+- Separate GitHub Pages upload and deployment into dependent jobs so publishing waits for artifact availability and failed deploy retries do not upload duplicates.
