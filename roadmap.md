@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Prepare GitHub Pages static output and deployment workflow; browser verified repository-subpath navigation, privacy refresh, artwork, copy and click-only tracking. GitHub Actions execution remains unverified until connected.
+- [ ] Activate live GitHub Pages hosting; waits for the owner to connect GitHub and enable GitHub Actions in the repository's Pages settings.
+
 - [x] Recreate the uploaded VIPP page.
 - [x] Connect the supplied Telegram invite for joining, app opening, and copying.
 - [x] Verify the page on mobile and desktop.

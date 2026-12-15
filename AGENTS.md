@@ -35,3 +35,5 @@ use the editor.
 - Keep browser advertising tracking in a client-initialized module; outbound Telegram clicks must never count as verified subscriptions because the browser cannot observe channel membership.
 - Gate Meta initialization and sends through the shared consent module, and keep regional advertising choices separate from analytics; refusal and Global Privacy Control must stop further sending.
 - Dispatch manual TelegramLinkClick events from the shared Telegram-opening handler, not initialization or copying, so measurement reflects outbound actions without implying membership.
+- Keep GitHub Pages generation opt-in via GITHUB_PAGES, prerender only the public channel and privacy routes, and deploy only client output; GitHub Pages cannot run server handlers.
+- Use the build base URL for router navigation and public asset links so repository subpaths work without changing Lovable hosting.

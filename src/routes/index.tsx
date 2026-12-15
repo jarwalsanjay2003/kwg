@@ -56,7 +56,7 @@ function Index() {
         <span className="coin coin-corner" aria-hidden="true">₹</span>
 
         <div className="brand-scene">
-          <img className="brand-photo" src={emblemAsset.url} alt="KWG with Sanjay Bhai channel emblem" />
+          <img className="brand-photo" src={import.meta.env["VITE_GITHUB_PAGES"] === "true" ? `${import.meta.env.BASE_URL}kwg-emblem.jpg` : emblemAsset.url} alt="KWG with Sanjay Bhai channel emblem" />
           <span className="coin coin-emblem" aria-hidden="true">₹</span>
         </div>
 
