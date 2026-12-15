@@ -10,6 +10,7 @@
 - [x] Increase all font sizes and verify nothing wraps or overflows.
 - [x] Replace Meta Pixel with 1560595342545948; seven tests passed and browser verified TelegramLinkClick with no PageView. Meta receipt and live publication remain unverified.
 - [x] Verify click-only TelegramLinkClick events on all Telegram-opening buttons, consent blocking, and no copy or visit events. New pixel receipt is unverified because the connected Meta account cannot read it; live publication is pending.
+- [ ] Get Meta to accept TelegramLinkClick on the live GitHub Pages site. Pixel 1560595342545948 loads there and no PageView is sent, but Meta suppresses the click as an unverified event until the owner verifies it in Events Manager; the connected Meta account cannot read this pixel (Missing perms).
 - [ ] Configure Subscribe for actual Telegram joins only; blocked on channel identification and verified bot admin permissions. Meta connection and the supplied Pixel access are verified; server event eligibility and delivery remain to be checked.
 - [x] Keep joining visible without popups; block advertising tracking in consent/unknown regions unless the visitor explicitly permits it through inline Cookie settings.
 - [ ] Move @Pragati_help_bot from its existing service to this app; owner explicitly approved stopping the previous service. Wait for the intended channel ID and a secured verified-join endpoint before replacing its webhook.
